@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewBoost by Kareem — Supercharge Your Google Reviews</title>
+  <meta name="description" content="ReviewBoost helps businesses get more Google reviews with smart templates, custom branded pages, and one-click posting. Lifetime access for ₹9,999.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060612;
+      --surface: rgba(15,15,35,0.7);
+      --surface-border: rgba(100,120,220,0.1);
+      --surface-glow: rgba(99,102,241,0.06);
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --violet: #a855f7;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --radius: 16px;
+      --tr: .35s cubic-bezier(.4,0,.2,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+    /* ===== MOUSE FOLLOWER ===== */
+    .cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:0;
+      background:radial-gradient(circle,rgba(99,102,241,.07) 0%,rgba(168,85,247,.04) 30%,transparent 70%);
+      transform:translate(-50%,-50%);transition:transform .12s ease-out;will-change:transform}
+
+    /* ===== 3D FLOATING SHAPES ===== */
+    .shapes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;perspective:800px}
+    .shape{position:absolute;border:1.5px solid rgba(99,102,241,.12);border-radius:4px;animation:spin3d 25s linear infinite;opacity:.35}
+    .shape-1{width:40px;height:40px;top:12%;left:8%;animation-duration:22s;border-color:rgba(99,102,241,.15)}
+    .shape-2{width:24px;height:24px;top:25%;right:12%;animation-duration:30s;animation-direction:reverse;border-radius:50%;border-color:rgba(168,85,247,.15)}
+    .shape-3{width:32px;height:32px;bottom:30%;left:5%;animation-duration:28s;border-color:rgba(6,182,212,.12);transform:rotate(45deg)}
+    .shape-4{width:20px;height:20px;top:60%;right:8%;animation-duration:35s;border-radius:50%;border-color:rgba(245,158,11,.12)}
+    .shape-5{width:50px;height:50px;bottom:15%;right:15%;animation-duration:20s;animation-direction:reverse;border-color:rgba(99,102,241,.1)}
+    .shape-6{width:16px;height:16px;top:45%;left:20%;animation-duration:32s;border-color:rgba(168,85,247,.1);border-radius:50%}
+    @keyframes spin3d{
+      0%{transform:rotateX(0) rotateY(0) rotateZ(0) translateY(0)}
+      25%{transform:rotateX(90deg) rotateY(45deg) rotateZ(30deg) translateY(-15px)}
+      50%{transform:rotateX(180deg) rotateY(90deg) rotateZ(60deg) translateY(0)}
+      75%{transform:rotateX(270deg) rotateY(135deg) rotateZ(90deg) translateY(15px)}
+      100%{transform:rotateX(360deg) rotateY(180deg) rotateZ(120deg) translateY(0)}
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;transition:var(--tr);
+      display:flex;align-items:center;justify-content:space-between}
+    .nav.scrolled{background:rgba(6,6,18,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--surface-border);padding:12px 28px}
+    .nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+    .nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--violet));border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-icon svg{width:16px;height:16px;fill:white}
+    .nav-logo-text{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.1rem}
+    .nav-logo-text span{color:var(--primary-light)}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;transition:var(--tr);position:relative}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:var(--tr)}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{padding:9px 22px;background:linear-gradient(135deg,var(--primary),var(--violet));color:white;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:none;transition:var(--tr)}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(99,102,241,.4)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:var(--tr)}
+
+    /* ===== HERO ===== */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:100px 28px 60px;position:relative;z-index:1;perspective:1200px}
+    .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+    .hero-text{animation:heroIn .8s ease-out}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:20px;padding:5px 14px;font-size:.72rem;font-weight:600;color:var(--primary-light);margin-bottom:20px;letter-spacing:.03em}
+    .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .hero h1{font-family:'Outfit',sans-serif;font-size:3.2rem;font-weight:900;line-height:1.1;margin-bottom:18px;
+      background:linear-gradient(135deg,#fff 0%,var(--primary-light) 50%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      text-shadow:0 0 80px rgba(99,102,241,.15)}
+    .hero p{font-size:1.05rem;color:var(--text2);line-height:1.7;margin-bottom:28px;max-width:480px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-hero{padding:14px 28px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;transition:var(--tr);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none}
+    .btn-hero-primary{background:linear-gradient(135deg,var(--amber),var(--amber-dark));color:#1a1a2e;box-shadow:0 4px 20px rgba(245,158,11,.3)}
+    .btn-hero-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 30px rgba(245,158,11,.45)}
+    .btn-hero-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .btn-hero-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+    /* 3D Mockup */
+    .hero-mockup{perspective:1000px;display:flex;justify-content:center;animation:heroIn .8s ease-out .2s both}
+    .mockup-card{width:280px;background:rgba(15,15,40,.85);backdrop-filter:blur(20px);border:1px solid rgba(100,120,220,.15);border-radius:20px;padding:28px 22px;
+      box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 40px rgba(99,102,241,.08);transition:transform .15s ease-out;will-change:transform;transform-style:preserve-3d}
+    .mockup-card::before{content:'';position:absolute;inset:0;border-radius:20px;
+      background:linear-gradient(135deg,rgba(99,102,241,.08),transparent 50%,rgba(168,85,247,.05));pointer-events:none}
+    .mockup-google{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+    .mockup-google svg{width:16px;height:16px}
+    .mockup-google span{font-size:.72rem;color:var(--text2);font-weight:500}
+    .mockup-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--violet));display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;font-weight:700;color:white;transform:translateZ(30px)}
+    .mockup-biz{text-align:center;font-size:.95rem;font-weight:700;margin-bottom:4px;transform:translateZ(20px)}
+    .mockup-loc{text-align:center;font-size:.72rem;color:var(--text3);margin-bottom:18px;transform:translateZ(15px)}
+    .mockup-stars{display:flex;justify-content:center;gap:6px;margin-bottom:16px;transform:translateZ(25px)}
+    .mockup-star{width:32px;height:32px;fill:rgba(100,120,200,.18);transition:var(--tr)}
+    .mockup-star.lit{fill:var(--amber);filter:drop-shadow(0 0 6px rgba(245,158,11,.4))}
+    .mockup-template{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin-bottom:8px;transform:translateZ(10px)}
+    .mockup-template p{font-size:.68rem;color:var(--text2);line-height:1.5}
+    .mockup-btn{width:100%;padding:10px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border:none;border-radius:10px;color:white;font-size:.78rem;font-weight:600;margin-top:10px;transform:translateZ(20px)}
+    .mockup-biz,.mockup-loc,.mockup-avatar,#mockTemplate{transition:opacity .3s ease, transform .3s ease}
+
+    @keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ===== STATS ===== */
+    .stats-bar{position:relative;z-index:1;padding:0 28px}
+    .stats-inner{max-width:900px;margin:0 auto;background:var(--surface);backdrop-filter:blur(20px);border:1px solid var(--surface-border);border-radius:var(--radius);padding:32px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:20px;transform:translateY(-30px);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+    .stat-item{text-align:center}
+    .stat-num{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;
+      background:linear-gradient(135deg,var(--primary-light),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat-lbl{font-size:.75rem;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+
+    /* ===== SECTIONS ===== */
+    section{position:relative;z-index:1;padding:80px 28px}
+    .sec-label{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--primary-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;margin-bottom:14px;
+      background:linear-gradient(135deg,#fff,var(--text2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sec-sub{font-size:1rem;color:var(--text3);max-width:550px;line-height:1.7}
+    .sec-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+    /* ===== HOW IT WORKS ===== */
+    .steps{max-width:900px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+    .steps::before{content:'';position:absolute;top:50px;left:16%;right:16%;height:2px;
+      background:linear-gradient(90deg,transparent,var(--primary),var(--violet),transparent);opacity:.3}
+    .step{background:var(--surface);border:1px solid var(--surface-border);border-radius:var(--radius);padding:32px 24px;text-align:center;
+      transition:var(--tr);will-change:transform;cursor:default;position:relative}
+    .step:hover{border-color:rgba(99,102,241,.25);transform:translateY(-6px);box-shadow:0 15px 40px rgba(99,102,241,.08)}
+    .step-num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--violet));display:flex;align-items:center;justify-content:center;
+      font-size:.72rem;font-weight:800;color:white;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+    .step-icon{width:52px;height:52px;border-radius:14px;background:rgba(99,102,241,.1);display:flex;align-items:center;justify-content:center;margin:12px auto 16px}
+    .step-icon svg{width:24px;height:24px;stroke:var(--primary-light);fill:none;stroke-width:1.8}
+    .step h3{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+    .step p{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+    /* ===== FEATURES ===== */
+    .features{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feat{background:var(--surface);border:1px solid var(--surface-border);border-radius:var(--radius);padding:28px 22px;
+      transition:var(--tr);will-change:transform;cursor:default;position:relative;overflow:hidden}
+    .feat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:var(--tr)}
+    .feat:nth-child(1)::before{background:linear-gradient(90deg,var(--primary),var(--violet))}
+    .feat:nth-child(2)::before{background:linear-gradient(90deg,var(--amber),var(--rose))}
+    .feat:nth-child(3)::before{background:linear-gradient(90deg,var(--cyan),var(--emerald))}
+    .feat:nth-child(4)::before{background:linear-gradient(90deg,var(--rose),var(--violet))}
+    .feat:nth-child(5)::before{background:linear-gradient(90deg,var(--emerald),var(--cyan))}
+    .feat:nth-child(6)::before{background:linear-gradient(90deg,var(--violet),var(--primary))}
+    .feat:hover{border-color:rgba(99,102,241,.2);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+    .feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .feat-icon svg{width:22px;height:22px;stroke-width:1.8}
+    .feat:nth-child(1) .feat-icon{background:rgba(99,102,241,.12)}.feat:nth-child(1) .feat-icon svg{stroke:var(--primary-light)}
+    .feat:nth-child(2) .feat-icon{background:rgba(245,158,11,.12)}.feat:nth-child(2) .feat-icon svg{stroke:var(--amber)}
+    .feat:nth-child(3) .feat-icon{background:rgba(6,182,212,.12)}.feat:nth-child(3) .feat-icon svg{stroke:var(--cyan)}
+    .feat:nth-child(4) .feat-icon{background:rgba(244,63,94,.12)}.feat:nth-child(4) .feat-icon svg{stroke:var(--rose)}
+    .feat:nth-child(5) .feat-icon{background:rgba(16,185,129,.12)}.feat:nth-child(5) .feat-icon svg{stroke:var(--emerald)}
+    .feat:nth-child(6) .feat-icon{background:rgba(168,85,247,.12)}.feat:nth-child(6) .feat-icon svg{stroke:var(--violet)}
+    .feat h3{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px}
+    .feat p{font-size:.83rem;color:var(--text2);line-height:1.6}
+
+    /* ===== PRICING ===== */
+    .pricing-wrap{max-width:420px;margin:50px auto 0;perspective:1000px}
+    .price-card{background:var(--surface);border:1px solid rgba(99,102,241,.2);border-radius:20px;padding:40px 32px;text-align:center;position:relative;
+      box-shadow:0 0 60px rgba(99,102,241,.06);transition:var(--tr);will-change:transform;overflow:hidden}
+    .price-card::before{content:'';position:absolute;inset:-1px;border-radius:20px;padding:1px;
+      background:linear-gradient(135deg,var(--primary),var(--violet),var(--amber),var(--primary));background-size:300% 300%;animation:borderGlow 5s ease infinite;
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    @keyframes borderGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .price-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(99,102,241,.12)}
+    .price-badge{display:inline-block;padding:5px 14px;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+      background:linear-gradient(135deg,var(--amber),var(--amber-dark));color:#1a1a2e;margin-bottom:20px;
+      animation:shimmer2 2s ease-in-out infinite;position:relative;overflow:hidden}
+    .price-badge::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shine 2.5s ease-in-out infinite}
+    @keyframes shine{0%{left:-100%}100%{left:200%}}
+    .price-name{font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:16px}
+    .price-amount{margin-bottom:4px}
+    .price-old{font-size:1rem;color:var(--text3);text-decoration:line-through;margin-right:8px}
+    .price-current{font-family:'Outfit',sans-serif;font-size:3rem;font-weight:900;
+      background:linear-gradient(135deg,#fff,var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .price-period{font-size:.85rem;color:var(--text3);margin-bottom:28px}
+    .price-features{list-style:none;text-align:left;margin-bottom:28px}
+    .price-features li{padding:8px 0;font-size:.88rem;color:var(--text2);display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.04)}
+    .price-features li:last-child{border:none}
+    .price-check{width:18px;height:18px;border-radius:50%;background:rgba(16,185,129,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .price-check svg{width:10px;height:10px;stroke:var(--emerald);stroke-width:3;fill:none}
+    .price-cta{width:100%;padding:15px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;
+      background:linear-gradient(135deg,var(--primary),var(--violet));color:white;transition:var(--tr);
+      box-shadow:0 4px 20px rgba(99,102,241,.3)}
+    .price-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.45)}
+    .price-note{font-size:.78rem;color:var(--text3);margin-top:16px}
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .testi{background:var(--surface);border:1px solid var(--surface-border);border-radius:var(--radius);padding:26px 22px;transition:var(--tr);
+      position:relative;overflow:hidden}
+    .testi::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px}
+    .testi:nth-child(1)::before{background:linear-gradient(180deg,var(--primary),var(--violet))}
+    .testi:nth-child(2)::before{background:linear-gradient(180deg,var(--amber),var(--rose))}
+    .testi:nth-child(3)::before{background:linear-gradient(180deg,var(--emerald),var(--cyan))}
+    .testi:hover{border-color:rgba(99,102,241,.2);transform:translateY(-3px)}
+    .testi-quote{font-size:.88rem;color:var(--text2);line-height:1.7;font-style:italic;margin-bottom:18px}
+    .testi-quote::before{content:'"';font-size:2rem;color:var(--primary);line-height:0;vertical-align:bottom;margin-right:2px}
+    .testi-author{font-size:.85rem;font-weight:700;color:var(--text)}
+    .testi-role{font-size:.75rem;color:var(--text3);margin-top:2px}
+    .testi-stars{color:var(--amber);font-size:.75rem;margin-top:6px;letter-spacing:2px}
+
+    /* ===== FAQ ===== */
+    .faq{max-width:680px;margin:50px auto 0}
+    .faq-item{border:1px solid var(--surface-border);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--surface);transition:var(--tr)}
+    .faq-item:hover{border-color:rgba(99,102,241,.2)}
+    .faq-q{padding:18px 22px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:600;transition:var(--tr);user-select:none}
+    .faq-q:hover{color:var(--primary-light)}
+    .faq-arrow{width:20px;height:20px;transition:transform .3s ease;flex-shrink:0}
+    .faq-arrow svg{width:20px;height:20px;stroke:var(--text3);fill:none;stroke-width:2}
+    .faq-item.open .faq-arrow{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+    .faq-item.open .faq-a{max-height:300px;padding:0 22px 18px}
+    .faq-a p{font-size:.85rem;color:var(--text2);line-height:1.7}
+
+    /* ===== CTA BANNER ===== */
+    .cta-section{padding:80px 28px;position:relative;z-index:1}
+    .cta-card{max-width:800px;margin:0 auto;text-align:center;padding:60px 40px;border-radius:24px;position:relative;overflow:hidden;
+      background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.1));border:1px solid rgba(99,102,241,.2)}
+    .cta-card::before{content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 30% 20%,rgba(99,102,241,.2),transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(168,85,247,.15),transparent 60%)}
+    .cta-card h2{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;margin-bottom:10px;position:relative;z-index:1}
+    .cta-card p{color:var(--text2);margin-bottom:28px;position:relative;z-index:1}
+    .cta-card .btn-hero{position:relative;z-index:1}
+
+    /* ===== FOOTER ===== */
+    .footer{position:relative;z-index:1;border-top:1px solid var(--surface-border);padding:50px 28px 24px}
+    .footer-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+    .footer-brand{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:10px}
+    .footer-brand span{color:var(--primary-light)}
+    .footer-desc{font-size:.82rem;color:var(--text3);line-height:1.6;max-width:300px}
+    .footer h4{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:14px}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:8px}
+    .footer-links a{color:var(--text3);text-decoration:none;font-size:.83rem;transition:var(--tr)}
+    .footer-links a:hover{color:var(--primary-light)}
+    .footer-bottom{max-width:1000px;margin:30px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.04);text-align:center;font-size:.75rem;color:var(--text3)}
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ===== WHY REVIEWS MATTER ===== */
+    .rstats-grid{max-width:900px;margin:50px auto 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .rstat-card{background:var(--surface);border:1px solid var(--surface-border);border-radius:var(--radius);padding:28px 18px;text-align:center;transition:var(--tr)}
+    .rstat-card:hover{border-color:rgba(99,102,241,.25);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+    .rstat-num{font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--amber),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+    .rstat-txt{font-size:.82rem;color:var(--text2);line-height:1.5}
+    .impact-bar{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .impact-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--surface-border);border-radius:var(--radius);padding:22px 18px;transition:var(--tr)}
+    .impact-item:hover{border-color:rgba(99,102,241,.2);transform:translateY(-3px)}
+    .impact-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px}
+    .impact-item strong{font-size:.92rem;display:block;margin-bottom:4px}
+    .impact-item p{font-size:.8rem;color:var(--text2);line-height:1.5;margin:0}
+
+    /* ===== REVIEW SAFETY ===== */
+    .safety-grid{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .danger-zone,.safe-zone{border-radius:var(--radius);padding:32px 26px;position:relative;overflow:hidden}
+    .danger-zone{background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.2)}
+    .danger-zone::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),#ef4444)}
+    .safe-zone{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2)}
+    .safe-zone::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--cyan))}
+    .danger-header,.safe-header{margin-bottom:20px}
+    .danger-badge,.safe-badge{display:inline-block;padding:4px 12px;border-radius:16px;font-size:.7rem;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+    .danger-badge{background:rgba(244,63,94,.15);color:var(--rose)}
+    .safe-badge{background:rgba(16,185,129,.15);color:var(--emerald)}
+    .danger-header h3,.safe-header h3{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700}
+    .danger-list,.safe-list{list-style:none}
+    .danger-list li,.safe-list li{padding:10px 0;font-size:.85rem;color:var(--text2);line-height:1.6;display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.04)}
+    .danger-list li:last-child,.safe-list li:last-child{border:none}
+    .x-icon{color:var(--rose);font-weight:700;font-size:.9rem;flex-shrink:0;margin-top:2px}
+    .check-icon{color:var(--emerald);font-weight:700;font-size:.9rem;flex-shrink:0;margin-top:2px}
+    .safe-list strong{color:var(--text)}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px}
+      .hero h1{font-size:2.4rem}
+      .hero p{margin:0 auto 28px}
+      .hero-btns{justify-content:center}
+      .stats-inner{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:1fr;max-width:400px}
+      .steps::before{display:none}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr}
+      .rstats-grid{grid-template-columns:repeat(2,1fr)}
+      .impact-bar{grid-template-columns:1fr}
+      .safety-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,6,18,.96);backdrop-filter:blur(20px);
+        flex-direction:column;align-items:center;justify-content:center;gap:30px;z-index:99}
+      .nav-links.open{display:flex}
+      .nav-links a{font-size:1.2rem}
+      .hamburger{display:flex}
+      .hero{padding:90px 18px 40px}
+      .hero h1{font-size:2rem}
+      .features{grid-template-columns:1fr}
+      .stats-inner{grid-template-columns:repeat(2,1fr);padding:24px 18px}
+      .sec-title{font-size:1.7rem}
+      .price-current{font-size:2.4rem}
+      .cta-card{padding:40px 22px}
+      .cta-card h2{font-size:1.5rem}
+      .rstats-grid{grid-template-columns:1fr 1fr}
+      .rstat-num{font-size:1.8rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="shapes">
+    <div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div>
+    <div class="shape shape-4"></div><div class="shape shape-5"></div><div class="shape shape-6"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="nav" id="navbar">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="nav-logo-text">Review<span>Boost</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#reviews-matter">Why Reviews</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="admin.html" class="nav-cta">Get Started</a>
+    <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span class="dot"></span> #1 Review Growth Platform</div>
+        <h1>Transform Your Business With The Power of Reviews</h1>
+        <p>Help your customers leave glowing Google reviews in seconds with smart templates, custom branded pages, and one-click posting. Watch your online reputation soar.</p>
+        <div class="hero-btns">
+          <a href="#pricing" class="btn-hero btn-hero-primary">View Plans →</a>
+          <a href="kareem/sushma/" class="btn-hero btn-hero-ghost" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            See Live Demo
+          </a>
+        </div>
+      </div>
+      <div class="hero-mockup">
+        <div class="mockup-card" id="mockupCard">
+          <div class="mockup-google">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            <span>Google Review</span>
+          </div>
+          <div class="mockup-avatar" id="mockAvatar">Y</div>
+          <div class="mockup-biz" id="mockBiz">Your Business</div>
+          <div class="mockup-loc" id="mockLoc">📍 Your Location</div>
+          <div class="mockup-stars" id="mockStars">
+            <svg viewBox="0 0 24 24" class="mockup-star lit"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" class="mockup-star lit"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" class="mockup-star lit"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" class="mockup-star lit"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" class="mockup-star lit"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="mockup-template"><p id="mockTemplate">🌟 Outstanding experience! Everything was perfect from start to finish. Highly recommend!</p></div>
+          <button class="mockup-btn">Post on Google →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner reveal" id="statsSection">
+      <div class="stat-item"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-lbl">Businesses Served</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="50000" data-suffix="+">0</div><div class="stat-lbl">Reviews Generated</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="4.8" data-suffix="★" data-decimal="true">0</div><div class="stat-lbl">Average Rating</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="300" data-suffix="%">0</div><div class="stat-lbl">Review Increase</div></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-center">
+      <div class="sec-label reveal">⚡ Simple Process</div>
+      <h2 class="sec-title reveal">How It Works</h2>
+      <p class="sec-sub reveal">Get more Google reviews in three easy steps. No technical setup required.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Create Account</h3>
+        <p>Sign up and add your business details, location, and Google Maps information in just minutes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Get Your Page</h3>
+        <p>We create a custom branded review collection page with smart templates tailored to your industry.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+        <h3>Watch Reviews Grow</h3>
+        <p>Share via QR code, WhatsApp, or email. Watch as reviews pour in and your reputation soars.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY REVIEWS MATTER -->
+  <section id="reviews-matter">
+    <div class="sec-center">
+      <div class="sec-label reveal">📊 The Review Economy</div>
+      <h2 class="sec-title reveal">Why Reviews Are Your #1 Growth Engine</h2>
+      <p class="sec-sub reveal">In today's digital world, your Google reviews ARE your first impression. They're not optional — they're essential.</p>
+    </div>
+    <div class="review-stats reveal">
+      <div class="rstats-grid">
+        <div class="rstat-card">
+          <div class="rstat-num">93%</div>
+          <p class="rstat-txt">of consumers read online reviews before visiting a business</p>
+        </div>
+        <div class="rstat-card">
+          <div class="rstat-num">4.2★</div>
+          <p class="rstat-txt">minimum rating customers expect before they even consider your business</p>
+        </div>
+        <div class="rstat-card">
+          <div class="rstat-num">72%</div>
+          <p class="rstat-txt">of customers won't take action until they read positive reviews</p>
+        </div>
+        <div class="rstat-card">
+          <div class="rstat-num">₹2.4L</div>
+          <p class="rstat-txt">average revenue increase per year for businesses with 50+ Google reviews</p>
+        </div>
+      </div>
+      <div class="impact-bar reveal">
+        <div class="impact-item">
+          <div class="impact-icon">🔍</div>
+          <div><strong>Higher Google Ranking</strong><p>More reviews = higher visibility in local search results</p></div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">🤝</div>
+          <div><strong>Instant Trust Building</strong><p>New customers trust businesses with genuine, detailed reviews</p></div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">📈</div>
+          <div><strong>Revenue Growth</strong><p>Each star rating increase leads to 5-9% revenue growth</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATED REVIEWS PROBLEM -->
+  <section id="review-safety">
+    <div class="sec-center">
+      <div class="sec-label reveal">🛡️ Stay Safe & Authentic</div>
+      <h2 class="sec-title reveal">Why Automated Reviews Are Dangerous</h2>
+      <p class="sec-sub reveal">Google's AI is smarter than ever. Fake reviews don't just fail — they can destroy your business.</p>
+    </div>
+    <div class="safety-grid reveal">
+      <div class="danger-zone">
+        <div class="danger-header">
+          <span class="danger-badge">⚠️ THE RISKS</span>
+          <h3>What Happens with Fake & Automated Reviews</h3>
+        </div>
+        <ul class="danger-list">
+          <li><span class="x-icon">✕</span> Google's AI instantly detects patterns in automated reviews — same IP, timing, and language</li>
+          <li><span class="x-icon">✕</span> Your business listing gets flagged and reviews are permanently removed</li>
+          <li><span class="x-icon">✕</span> Google can suspend or ban your entire Google Business Profile</li>
+          <li><span class="x-icon">✕</span> Customers spot fake reviews — destroying trust and credibility forever</li>
+          <li><span class="x-icon">✕</span> Legal consequences — fake reviews violate consumer protection laws</li>
+        </ul>
+      </div>
+      <div class="safe-zone">
+        <div class="safe-header">
+          <span class="safe-badge">✅ THE SOLUTION</span>
+          <h3>How ReviewBoost CMS Keeps You Safe</h3>
+        </div>
+        <ul class="safe-list">
+          <li><span class="check-icon">✓</span> <strong>100% Genuine Reviews</strong> — Real customers write real reviews using smart templates as inspiration</li>
+          <li><span class="check-icon">✓</span> <strong>Unique Every Time</strong> — Customers customize templates or write their own, so every review is unique</li>
+          <li><span class="check-icon">✓</span> <strong>Posted by Real People</strong> — Reviews are posted from customers' own Google accounts, not bots</li>
+          <li><span class="check-icon">✓</span> <strong>CMS Full Control</strong> — Add, edit, delete templates anytime. Your CMS dashboard gives you complete control</li>
+          <li><span class="check-icon">✓</span> <strong>Google Compliant</strong> — Our approach follows Google's guidelines perfectly. Zero risk, maximum growth</li>
+          <li><span class="check-icon">✓</span> <strong>Showcase Real Reviews</strong> — Display existing genuine reviews to build social proof and trust</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-center">
+      <div class="sec-label reveal">✨ Powerful Features</div>
+      <h2 class="sec-title reveal">Why Businesses Love ReviewBoost</h2>
+      <p class="sec-sub reveal">Everything you need to build a stellar online reputation.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+        <h3>Smart Templates</h3>
+        <p>Professionally crafted review suggestions tailored to your industry and every star rating.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M2 2l7.586 7.586"/></svg></div>
+        <h3>One-Click Reviews</h3>
+        <p>Customers are redirected straight to your Google Review form. Copy, click, done.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Custom Branding</h3>
+        <p>Your business name, category, and personalized design. Your brand, your page.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+        <h3>QR Code Ready</h3>
+        <p>Print-ready QR codes perfect for table tents, receipts, counters, and marketing materials.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Multi-Industry</h3>
+        <p>Hospitals, restaurants, salons, hotels, gyms, schools, and more. We've got you covered.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+        <h3>CMS Dashboard</h3>
+        <p>Full control over your review templates. Add, edit, delete — manage everything from one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-center">
+      <div class="sec-label reveal">💎 Simple Pricing</div>
+      <h2 class="sec-title reveal">One Price. Lifetime Access.</h2>
+      <p class="sec-sub reveal">No monthly fees. No hidden charges. Pay once, use forever.</p>
+    </div>
+    <div class="pricing-wrap reveal">
+      <div class="price-card" id="priceCard">
+        <div class="price-badge">🔥 LIFETIME DEAL</div>
+        <div class="price-name">Complete Access</div>
+        <div class="price-amount">
+          <span class="price-old">₹24,999</span>
+          <span class="price-current">₹9,999</span>
+        </div>
+        <div class="price-period">one-time payment</div>
+        <ul class="price-features">
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Custom Branded Review Page</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Unlimited Review Templates</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Full CMS Dashboard Access</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> QR Code Generation</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> WhatsApp & Email Sharing</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Priority Support</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Free Lifetime Updates</li>
+          <li><span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Multi-Category Support</li>
+        </ul>
+        <button class="price-cta" onclick="window.location.href='admin.html'">Get Started Now →</button>
+        <p class="price-note">🔒 One-time payment. No hidden fees. No subscriptions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="sec-center">
+      <div class="sec-label reveal">💬 Success Stories</div>
+      <h2 class="sec-title reveal">What Our Clients Say</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testi reveal">
+        <p class="testi-quote">Our Google reviews jumped from 45 to 180 in just 2 months. ReviewBoost made it effortless for our patients to share their experiences.</p>
+        <div class="testi-author">Dr. Sushma</div>
+        <div class="testi-role">Hospital Owner, Siddipet</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+      <div class="testi reveal">
+        <p class="testi-quote">The pre-written templates are genius. Our customers actually enjoy leaving reviews now. 5-star ratings went up 300%.</p>
+        <div class="testi-author">Rahul Sharma</div>
+        <div class="testi-role">Restaurant Owner, Hyderabad</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+      <div class="testi reveal">
+        <p class="testi-quote">Best ₹9,999 I ever spent. The ROI was immediate. Every new client mentions our Google reviews now.</p>
+        <div class="testi-author">Priya Reddy</div>
+        <div class="testi-role">Salon Owner, Warangal</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-center">
+      <div class="sec-label reveal">❓ Common Questions</div>
+      <h2 class="sec-title reveal">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <div class="faq-q">What exactly is ReviewBoost? <span class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="faq-a"><p>ReviewBoost is a smart review collection platform that creates a custom page for your business. When customers visit your page, they can choose from professionally written review templates or write their own, then post directly to Google Reviews with one click.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">How does the review page work? <span class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="faq-a"><p>We create a beautiful, branded page for your business. Share the link via QR code, WhatsApp, email, or print it on receipts. When customers visit, they rate their experience, pick a template, and are redirected to Google to post their review.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Is ₹9,999 really a one-time payment? <span class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="faq-a"><p>Absolutely! No monthly fees, no annual renewals, no hidden charges. Pay once and use ReviewBoost forever. This includes all future updates and new features.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Can I customize the review templates? <span class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="faq-a"><p>Yes! You get a full CMS dashboard where you can add, edit, and delete review templates. You can create templates for every star rating to match your brand voice.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">How do I share my review page with customers? <span class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="faq-a"><p>Multiple ways! Generate a QR code for table tents or receipts, share via WhatsApp, send by email, or simply give them the direct link. The page works perfectly on all devices.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-card reveal">
+      <h2>Ready to Transform Your Online Reputation?</h2>
+      <p>Join 500+ businesses already growing with ReviewBoost</p>
+      <a href="admin.html" class="btn-hero btn-hero-primary">Get Started for ₹9,999 →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Review<span>Boost</span></div>
+        <p class="footer-desc">Helping businesses grow through the power of authentic Google reviews. Built with ❤️ by Kareem.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#reviews-matter">Why Reviews Matter</a></li>
+          <li><a href="#review-safety">Review Safety</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="admin.html">Master Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:kareem@reviewboost.in">kareem@reviewboost.in</a></li>
+          <li><a href="tel:+919999999999">+91-9999999999</a></li>
+          <li><a href="#">Hyderabad, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ReviewBoost by Kareem. All rights reserved.</div>
+  </footer>
+
+  <script>
+    /* ===== MOUSE FOLLOWER ===== */
+    const glow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      glow.style.transform = `translate(${mouseX - 250}px, ${mouseY - 250}px)`;
+    });
+
+    /* ===== 3D TILT ON MOCKUP ===== */
+    const mockup = document.getElementById('mockupCard');
+    const heroSection = document.querySelector('.hero');
+    heroSection.addEventListener('mousemove', e => {
+      const rect = mockup.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / 25;
+      const dy = (e.clientY - cy) / 25;
+      mockup.style.transform = `rotateY(${dx}deg) rotateX(${-dy}deg)`;
+    });
+    heroSection.addEventListener('mouseleave', () => {
+      mockup.style.transform = 'rotateY(0) rotateX(0)';
+    });
+
+    /* ===== 3D TILT ON PRICE CARD ===== */
+    const priceCard = document.getElementById('priceCard');
+    priceCard.addEventListener('mousemove', e => {
+      const rect = priceCard.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+      priceCard.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg) translateY(-6px)`;
+    });
+    priceCard.addEventListener('mouseleave', () => {
+      priceCard.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) translateY(0)';
+    });
+
+    /* ===== NAVBAR SCROLL ===== */
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ===== SCROLL REVEAL ===== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ===== COUNTER ANIMATION ===== */
+    let counted = false;
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const isDecimal = el.dataset.decimal === 'true';
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = isDecimal ? (target * eased).toFixed(1) : Math.floor(target * eased);
+              el.textContent = current.toLocaleString() + suffix;
+              if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    statObserver.observe(document.getElementById('statsSection'));
+
+    /* ===== FAQ ACCORDION ===== */
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    /* ===== MOBILE MENU ===== */
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* ===== MOCKUP STAR ANIMATION ===== */
+    const mockStars = document.querySelectorAll('.mockup-star');
+    let starIdx = 0;
+    setInterval(() => {
+      mockStars.forEach(s => s.classList.remove('lit'));
+      starIdx = (starIdx % 5) + 1;
+      for (let i = 0; i < starIdx; i++) mockStars[i].classList.add('lit');
+      if (starIdx === 5) starIdx = 0;
+    }, 800);
+
+    /* ===== MOCKUP BUSINESS CYCLING ===== */
+    const businesses = [
+      { name: 'Sushma Hospital', loc: '📍 Siddipet, Telangana', avatar: 'S', template: '🌟 Outstanding experience! The doctors were incredibly knowledgeable and caring...' },
+      { name: 'Spice Garden Restaurant', loc: '📍 Hyderabad, India', avatar: 'S', template: '🍽️ Amazing food and incredible service! Every dish was bursting with flavor...' },
+      { name: 'Glamour Salon & Spa', loc: '📍 Mumbai, India', avatar: 'G', template: '✨ Best salon experience ever! The stylist was incredibly talented...' },
+      { name: 'Royal Heritage Hotel', loc: '📍 Jaipur, India', avatar: 'R', template: '🏨 Five-star experience in every sense! Beautiful rooms and exceptional service...' },
+      { name: 'FitZone Gym', loc: '📍 Bangalore, India', avatar: 'F', template: '💪 Best gym in town! State-of-the-art equipment and amazing trainers...' },
+    ];
+    let bizIdx = 0;
+    setInterval(() => {
+      bizIdx = (bizIdx + 1) % businesses.length;
+      const b = businesses[bizIdx];
+      const biz = document.getElementById('mockBiz');
+      const loc = document.getElementById('mockLoc');
+      const av = document.getElementById('mockAvatar');
+      const tmpl = document.getElementById('mockTemplate');
+      // Fade out
+      [biz, loc, av, tmpl].forEach(el => { if(el) el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; });
+      setTimeout(() => {
+        if(biz) biz.textContent = b.name;
+        if(loc) loc.textContent = b.loc;
+        if(av) av.textContent = b.avatar;
+        if(tmpl) tmpl.textContent = b.template;
+        [biz, loc, av, tmpl].forEach(el => { if(el) { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; } });
+      }, 300);
+    }, 3500);
+  </script>
+</body>
+</html>
