@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewBoost Client CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245,158,11,0.4);
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg-dark: #060612;
+      --bg-card: rgba(15,15,35,0.75);
+      --bg-input: rgba(25,25,55,0.8);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(100,120,200,0.12);
+      --border-focus: rgba(99,102,241,0.5);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-dark);color:var(--text-primary);min-height:100vh;overflow-x:hidden}
+
+    .bg-mesh{position:fixed;inset:0;z-index:0;
+      background:radial-gradient(ellipse at 15% 10%,rgba(99,102,241,0.1) 0%,transparent 50%),
+                 radial-gradient(ellipse at 85% 90%,rgba(245,158,11,0.06) 0%,transparent 50%),
+                 radial-gradient(ellipse at 50% 50%,rgba(16,185,129,0.04) 0%,transparent 60%),
+                 linear-gradient(180deg,#060612 0%,#0a0a1f 50%,#060612 100%);}
+    .orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:orbFloat 20s ease-in-out infinite}
+    .orb-a{width:260px;height:260px;background:rgba(99,102,241,.15);top:-80px;left:-40px}
+    .orb-b{width:200px;height:200px;background:rgba(245,158,11,.1);bottom:-60px;right:-30px;animation-delay:-8s;animation-duration:26s}
+    @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-35px) scale(1.04)}66%{transform:translate(-15px,25px) scale(.96)}}
+
+    /* LOGIN */
+    .login-page{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+    .login-card{background:var(--bg-card);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:44px 32px 36px;width:100%;max-width:380px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(99,102,241,.08);animation:slideUp .6s ease-out}
+    .login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--success));background-size:300% 100%;animation:shimmer 3s ease-in-out infinite}
+    @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .login-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#a855f7);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(99,102,241,.35);animation:glow 3s ease-in-out infinite}
+    @keyframes glow{0%,100%{box-shadow:0 8px 24px rgba(99,102,241,.3)}50%{box-shadow:0 8px 32px rgba(99,102,241,.55)}}
+    .login-avatar svg{width:30px;height:30px;fill:white}
+    .login-title{font-size:1.4rem;font-weight:700;margin-bottom:5px}
+    .login-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:26px}
+    .fg{margin-bottom:14px;text-align:left}
+    .fg label{display:block;font-size:.72rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+    .fg input,.fg select,.fg textarea{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--text-primary);transition:var(--transition)}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+    .fg textarea{resize:vertical;min-height:110px;line-height:1.6}
+    .fg select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+    .fg select option{background:#12122e;color:var(--text-primary)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:var(--radius-md);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;box-shadow:0 4px 16px rgba(99,102,241,.3);width:100%}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(99,102,241,.45)}
+    .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:8px}
+    .btn-success{background:var(--success);color:white}
+    .btn-success:hover{background:#059669;transform:translateY(-1px)}
+    .btn-danger{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.25)}
+    .btn-danger:hover{background:var(--danger);color:white}
+    .btn-ghost{background:rgba(255,255,255,.04);color:var(--text-secondary);border:1px solid var(--border)}
+    .btn-ghost:hover{background:rgba(255,255,255,.08);color:var(--text-primary)}
+    .btn-accent{background:linear-gradient(135deg,var(--accent),#d97706);color:#1a1a2e;font-weight:700}
+    .btn-accent:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,.4)}
+    .btn-edit{background:rgba(99,102,241,.12);color:var(--primary-light);border:1px solid rgba(99,102,241,.25)}
+    .btn-edit:hover{background:var(--primary);color:white}
+
+    .login-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:var(--radius-sm);padding:9px 13px;margin-bottom:14px;font-size:.83rem;color:var(--danger);display:none}
+    .login-err.show{display:block;animation:shake .4s ease-in-out}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+
+    /* DASHBOARD */
+    .dash{position:relative;z-index:1;display:none;min-height:100vh}
+    .topbar{background:rgba(10,10,30,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+    .topbar-brand{display:flex;align-items:center;gap:10px}
+    .topbar-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#a855f7);display:flex;align-items:center;justify-content:center}
+    .topbar-icon svg{width:16px;height:16px;fill:white}
+    .topbar-name{font-size:1rem;font-weight:700}.topbar-name span{color:var(--primary-light)}
+    .topbar-right{display:flex;align-items:center;gap:10px}
+    .topbar-user{font-size:.78rem;color:var(--text-secondary)}
+
+    .dash-content{max-width:900px;margin:0 auto;padding:22px 18px 50px}
+
+    /* Business Card */
+    .biz{background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px;animation:slideUp .5s ease-out}
+    .biz-av{width:52px;height:52px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),#a855f7);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:white}
+    .biz-info h2{font-size:1.05rem;font-weight:700;margin-bottom:3px}
+    .biz-info p{font-size:.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:4px}
+    .biz-info a{color:var(--primary-light);text-decoration:none;font-size:.78rem;transition:var(--transition)}
+    .biz-info a:hover{text-decoration:underline}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+    .stat{background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 14px;text-align:center;animation:slideUp .5s ease-out both}
+    .stat:nth-child(2){animation-delay:.04s}.stat:nth-child(3){animation-delay:.08s}
+    .stat-ico{font-size:1.3rem;margin-bottom:6px}
+    .stat-num{font-size:1.7rem;font-weight:800}
+    .stat-lbl{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+
+    /* Section */
+    .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .sec-head h3{font-size:1.05rem;font-weight:700}
+
+    /* Tabs */
+    .tabs{display:flex;gap:5px;margin-bottom:18px;flex-wrap:wrap}
+    .tab{padding:7px 14px;border-radius:18px;font-size:.8rem;font-weight:600;cursor:pointer;transition:var(--transition);border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--text-secondary)}
+    .tab:hover{border-color:var(--border-focus);color:var(--text-primary)}
+    .tab.on{background:rgba(99,102,241,.15);border-color:var(--primary);color:var(--primary-light)}
+
+    /* Review Cards */
+    .rlist{display:flex;flex-direction:column;gap:10px}
+    .rcard{background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 18px;transition:var(--transition);animation:slideUp .4s ease-out both}
+    .rcard:hover{border-color:var(--border-focus);transform:translateY(-1px)}
+    .rcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+    .rcard-meta{display:flex;align-items:center;gap:8px}
+    .rcard-emoji{font-size:1.3rem}
+    .rcard-stars{color:var(--accent);font-size:.78rem;letter-spacing:1px}
+    .rcard-acts{display:flex;gap:5px}
+    .rcard-txt{font-size:.85rem;line-height:1.6;color:var(--text-secondary)}
+
+    .empty{text-align:center;padding:44px 18px;color:var(--text-muted)}
+    .empty-ico{font-size:2.5rem;margin-bottom:10px;opacity:.4}
+    .empty p{font-size:.88rem}
+
+    /* Modal */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+    .overlay.show{display:flex;animation:fadeIn .2s ease-out}
+    .modal{background:rgba(15,15,35,.96);backdrop-filter:blur(30px);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:modalUp .3s cubic-bezier(.34,1.56,.64,1)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid var(--border)}
+    .modal-head h3{font-size:1.05rem;font-weight:700}
+    .modal-x{background:none;border:none;color:var(--text-muted);font-size:1.4rem;cursor:pointer;padding:3px;line-height:1;transition:var(--transition)}
+    .modal-x:hover{color:var(--text-primary)}
+    .modal-body{padding:18px 22px 22px}
+    .modal-body .fg{margin-bottom:14px}
+    .modal-acts{display:flex;gap:8px;margin-top:18px}
+    .modal-acts .btn{flex:1}
+
+    @keyframes modalUp{from{transform:translateY(25px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    .confirm-txt{font-size:.92rem;color:var(--text-secondary);line-height:1.6;margin-bottom:6px}
+    .confirm-preview{font-style:italic;font-size:.8rem;color:var(--text-muted);background:rgba(255,255,255,.03);padding:10px 12px;border-radius:8px;margin-bottom:4px;border-left:3px solid var(--danger)}
+
+    /* Toast */
+    .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(18px);padding:12px 22px;border-radius:var(--radius-md);display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:500;z-index:1000;opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .toast-ok{background:var(--success);color:white;box-shadow:0 8px 28px rgba(16,185,129,.4)}
+    .toast-err{background:var(--danger);color:white;box-shadow:0 8px 28px rgba(239,68,68,.4)}
+
+    .back-link{display:inline-flex;align-items:center;gap:5px;color:var(--text-muted);font-size:.78rem;text-decoration:none;padding:18px 0;transition:var(--transition)}
+    .back-link:hover{color:var(--primary-light)}
+
+    
+
+    @media(max-width:600px){
+      .topbar{padding:10px 14px}
+      .dash-content{padding:14px 10px 36px}
+      .biz{flex-direction:column;text-align:center}
+      .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+      .stat{padding:14px 8px}
+      .stat-num{font-size:1.3rem}
+      .rcard-top{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="orbs"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+
+
+
+  <!-- DASHBOARD -->
+  <div class="dash" id="dash">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="topbar-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="topbar-name">ReviewBoost <span>CMS</span></div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-user">Welcome, Kareem</span>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <div class="biz">
+        <div class="biz-av">S</div>
+        <div class="biz-info">
+          <h2>Sushma Multispeciality Hospital</h2>
+          <p><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Siddipet, Telangana</p>
+          <a href="index.html" target="_blank">🔗 View Live Review Page →</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-ico">⭐</div><div class="stat-num" id="sTotal">0</div><div class="stat-lbl">Total Reviews</div></div>
+        <div class="stat"><div class="stat-ico">⬆️</div><div class="stat-num" id="s5Star">0</div><div class="stat-lbl">5-Star Reviews</div></div>
+        <div class="stat"><div class="stat-ico">📊</div><div class="stat-num" id="sRatings">5</div><div class="stat-lbl">Rating Levels</div></div>
+        <div class="stat"><div class="stat-ico">📣</div><div class="stat-num" id="sExisting">0</div><div class="stat-lbl">Existing Reviews</div></div>
+      </div>
+
+      <div class="sec-head">
+        <h3>📝 Review Templates</h3>
+        <button class="btn btn-sm btn-accent" id="btnAdd">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Review
+        </button>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-r="5">⭐ 5 Star</button>
+        <button class="tab" data-r="4">⭐ 4 Star</button>
+        <button class="tab" data-r="3">⭐ 3 Star</button>
+        <button class="tab" data-r="2">⭐ 2 Star</button>
+        <button class="tab" data-r="1">⭐ 1 Star</button>
+      </div>
+
+      <div class="rlist" id="rlist"></div>
+
+      <div class="sec-head" style="margin-top:40px; border-top:1px solid var(--border); padding-top:30px;">
+        <h3>📣 Existing Reviews</h3>
+        <button class="btn btn-sm btn-accent" id="btnEAdd">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Review
+        </button>
+      </div>
+
+      <div class="rlist" id="erlist" style="margin-bottom:30px;"></div>
+
+      <a href="index.html" class="back-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        ← Back to Main Site
+      </a>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT MODAL -->
+  <div class="overlay" id="reviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="mTitle">Add New Review</h3>
+        <button class="modal-x" id="mClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg"><label>Star Rating</label>
+          <select id="inRating">
+            <option value="5">⭐⭐⭐⭐⭐ 5 Stars — Excellent</option>
+            <option value="4">⭐⭐⭐⭐ 4 Stars — Good</option>
+            <option value="3">⭐⭐⭐ 3 Stars — Average</option>
+            <option value="2">⭐⭐ 2 Stars — Poor</option>
+            <option value="1">⭐ 1 Star — Terrible</option>
+          </select>
+        </div>
+        <div class="fg"><label>Emoji Icon</label><input type="text" id="inEmoji" placeholder="e.g. 🌟 💙 🏥" maxlength="4" value="🌟"></div>
+        <div class="fg"><label>Review Text</label><textarea id="inText" placeholder="Write the review template text..."></textarea></div>
+        <div class="modal-acts">
+          <button class="btn btn-sm btn-ghost" id="mCancel">Cancel</button>
+          <button class="btn btn-sm btn-success" id="mSave">✓ Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE MODAL -->
+  <div class="overlay" id="delModal">
+    <div class="modal" style="max-width:390px">
+      <div class="modal-head"><h3>🗑️ Delete Review</h3><button class="modal-x" id="delClose">&times;</button></div>
+      <div class="modal-body">
+        <p class="confirm-txt">Are you sure? This cannot be undone.</p>
+        <div class="confirm-preview" id="delPreview"></div>
+        <div class="modal-acts">
+          <button class="btn btn-sm btn-ghost" id="delCancel">Cancel</button>
+          <button class="btn btn-sm btn-danger" id="delConfirm">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXISTING REVIEW ADD/EDIT MODAL -->
+  <div class="overlay" id="eReviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="emTitle">Add Existing Review</h3>
+        <button class="modal-x" id="emClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg"><label>Customer Name</label><input type="text" id="einName" placeholder="e.g. John Doe"></div>
+        <div class="fg"><label>Star Rating</label>
+          <select id="einRating">
+            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+            <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+            <option value="3">⭐⭐⭐ 3 Stars</option>
+            <option value="2">⭐⭐ 2 Stars</option>
+            <option value="1">⭐ 1 Star</option>
+          </select>
+        </div>
+        <div class="fg"><label>Review Text</label><textarea id="einText" placeholder="Write the customer's review..."></textarea></div>
+        <div class="fg"><label>Date</label><input type="date" id="einDate"></div>
+        <div class="modal-acts">
+          <button class="btn btn-sm btn-ghost" id="emCancel">Cancel</button>
+          <button class="btn btn-sm btn-success" id="emSave">✓ Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXISTING REVIEW DELETE MODAL -->
+  <div class="overlay" id="edelModal">
+    <div class="modal" style="max-width:390px">
+      <div class="modal-head"><h3>🗑️ Delete Review</h3><button class="modal-x" id="edelClose">&times;</button></div>
+      <div class="modal-body">
+        <p class="confirm-txt">Are you sure? This cannot be undone.</p>
+        <div class="confirm-preview" id="edelPreview"></div>
+        <div class="modal-acts">
+          <button class="btn btn-sm btn-ghost" id="edelCancel">Cancel</button>
+          <button class="btn btn-sm btn-danger" id="edelConfirm">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <script>
+    function getClientSlug() {
+      const match = window.location.pathname.match(/\/kareem\/([^\/]+)/);
+      return match ? match[1] : 'sushma';
+    }
+    const CLIENT_SLUG = getClientSlug();
+    let activeClient = CLIENT_SLUG;
+    const LS_KEY = 'rb_all_reviews';
+    const LS_KEY_SYNC = 'rb_custom_templates';
+
+    // ---- DEFAULT TEMPLATES (loaded into localStorage on first visit) ----
+    const DEFAULTS = {
+      5: [
+        { emoji:"🌟", text:"Outstanding experience at this hospital! The doctors were incredibly knowledgeable and took the time to explain everything thoroughly. The staff was warm, caring, and professional. The facilities are modern and clean. Highly recommend to everyone!" },
+        { emoji:"💙", text:"I'm truly grateful for the exceptional care I received here. From admission to discharge, every staff member was compassionate and attentive. The medical team was thorough in their diagnosis and treatment. A world-class healthcare experience!" },
+        { emoji:"🏥", text:"Best hospital in the area, hands down! The doctors are top-notch, the nursing staff is incredibly supportive, and the facilities are state-of-the-art. They made a stressful time so much easier with their professionalism and empathy. Five stars well deserved!" },
+        { emoji:"👨‍⚕️", text:"Amazing medical care! The doctor was patient, attentive, and explained the treatment plan clearly. The support staff ensured a comfortable stay. The hospital maintains excellent hygiene standards. Truly a trustworthy healthcare institution!" },
+        { emoji:"🙏", text:"Exceptional service from start to finish. The reception was smooth, wait times were minimal, and the medical team was outstanding. They truly care about their patients' well-being. I feel blessed to have such a great hospital nearby!" }
+      ],
+      4: [
+        { emoji:"👍", text:"Very good experience overall. The doctors are skilled and the staff is friendly. The hospital is well-maintained and clean. Minor wait times but nothing unreasonable. Would definitely recommend this hospital for quality healthcare." },
+        { emoji:"😊", text:"Great hospital with experienced doctors and helpful staff. The treatment was effective and the facilities are modern. A few minor areas for improvement but overall a very positive experience. Happy with the care received." },
+        { emoji:"✅", text:"Good healthcare experience. Professional doctors who listen to your concerns. The hospital is well-equipped with modern technology. Staff is courteous and responsive. Would recommend to others seeking quality medical care." }
+      ],
+      3: [
+        { emoji:"🤔", text:"Decent hospital with competent doctors. The medical care was adequate but the wait times could be improved. Staff was generally helpful. The facilities are clean but could use some updates. An average experience overall." },
+        { emoji:"😐", text:"The medical treatment was fine and the doctors seemed knowledgeable. However, the waiting time was longer than expected. The staff could be more attentive. Facilities are okay but nothing exceptional." }
+      ],
+      2: [
+        { emoji:"😕", text:"Below average experience. Long waiting times and the staff seemed overwhelmed. The doctor was rushed during consultation. The facilities need better maintenance. Room for significant improvement in patient care." },
+        { emoji:"👎", text:"Disappointing visit. The wait was unreasonably long and communication from staff was lacking. While the doctor was competent, the overall experience was not what I expected from this hospital." }
+      ],
+      1: [
+        { emoji:"😞", text:"Very poor experience. Extremely long wait times, unresponsive staff, and the facilities were not up to standard. The whole experience was frustrating. Significant improvements are needed in patient care and management." },
+        { emoji:"❌", text:"Terrible experience overall. Staff was rude and unhelpful. Had to wait for hours without any updates. The hospital needs to seriously improve their service quality and patient management systems." }
+      ]
+    };
+
+    let curRating = 5;
+    let editIdx = -1;
+    let delIdx = -1;
+
+    // ---- EXISTING REVIEWS DATA ----
+    const ELS_KEY = 'rb_existing_reviews';
+    const EDEFAULTS = [
+      { id: 1, name: 'Rajesh Kumar', rating: 5, text: 'Outstanding care at Sushma Hospital! The doctors were incredibly skilled and compassionate. The entire staff went above and beyond to ensure my recovery was comfortable. Truly the best healthcare experience in Siddipet!', date: '2026-07-15' },
+      { id: 2, name: 'Priya Sharma', rating: 5, text: 'Excellent hospital with state-of-the-art facilities. Dr. Sushma and team provided exceptional treatment for my mother. The nursing staff was attentive 24/7. Highly recommend to everyone!', date: '2026-07-28' },
+      { id: 3, name: 'Venkat Reddy', rating: 4, text: 'Very good experience overall. Clean facilities, professional staff, and reasonable pricing. The only minor issue was the waiting time, but the quality of care more than makes up for it.', date: '2026-08-05' }
+    ];
+    let eEditId = null;
+    let eDelId = null;
+
+    function initEData() {
+      const key = 'rb_existing_reviews_' + CLIENT_SLUG;
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, JSON.stringify([]));
+      }
+    }
+
+    function getEData() {
+      initEData();
+      const key = 'rb_existing_reviews_' + CLIENT_SLUG;
+      return JSON.parse(localStorage.getItem(key)) || [];
+    }
+
+    function saveEData(data) {
+      const key = 'rb_existing_reviews_' + CLIENT_SLUG;
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    // ---- DATA ----
+    function initData() {
+      const key = 'rb_all_reviews_' + CLIENT_SLUG;
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, JSON.stringify(DEFAULTS));
+      }
+    }
+
+    function getData() {
+      initData();
+      const key = 'rb_all_reviews_' + CLIENT_SLUG;
+      return JSON.parse(localStorage.getItem(key));
+    }
+
+    function saveData(data) {
+      const key = 'rb_all_reviews_' + CLIENT_SLUG;
+      localStorage.setItem(key, JSON.stringify(data));
+      // Sync for the review page to pick up
+      const syncKey = 'rb_custom_templates_' + CLIENT_SLUG;
+      localStorage.setItem(syncKey, JSON.stringify(data));
+    }
+
+    // ---- INIT CMS ----
+    function initCMS() {
+      const clients = JSON.parse(localStorage.getItem('rb_clients')) || [];
+      const client = clients.find(c => c.slug === CLIENT_SLUG);
+      if (client) {
+        populateBiz(client);
+      }
+      
+      document.getElementById('dash').style.display = 'block';
+      render();
+      renderExisting();
+    }
+
+    // ---- RENDER ----
+    function render() {
+      const data = getData();
+      const reviews = data[curRating] || [];
+      const list = document.getElementById('rlist');
+
+      // Stats
+      let total = 0, five = 0;
+      for (let r = 1; r <= 5; r++) { 
+        const c = (data[r] || []).length; 
+        total += c; 
+        if (r === 5) five = c; 
+      }
+      document.getElementById('sTotal').textContent = total;
+      document.getElementById('s5Star').textContent = five;
+
+      if (!reviews.length) {
+        list.innerHTML = '<div class="empty"><div class="empty-ico">📝</div><p>No reviews for ' + curRating + '-star rating. Add one!</p></div>';
+        return;
+      }
+
+      list.innerHTML = reviews.map((r, i) => `
+        <div class="rcard" style="animation-delay:${i * 0.03}s">
+          <div class="rcard-top">
+            <div class="rcard-meta">
+              <span class="rcard-emoji">${r.emoji}</span>
+              <span class="rcard-stars">${'★'.repeat(curRating)}</span>
+            </div>
+            <div class="rcard-acts">
+              <button class="btn btn-sm btn-edit" onclick="doEdit(${i})" title="Edit">✏️ Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="doDel(${i})" title="Delete">🗑️</button>
+            </div>
+          </div>
+          <p class="rcard-txt">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderExisting() {
+      const data = getEData();
+      const list = document.getElementById('erlist');
+      document.getElementById('sExisting').textContent = data.length;
+
+      if (!data.length) {
+        list.innerHTML = '<div class="empty"><div class="empty-ico">📣</div><p>No existing reviews. Add one!</p></div>';
+        return;
+      }
+
+      list.innerHTML = data.map((r, i) => `
+        <div class="rcard" style="animation-delay:${i * 0.03}s">
+          <div class="rcard-top">
+            <div class="rcard-meta">
+              <span style="font-weight:700">${r.name}</span>
+              <span class="rcard-stars">${'★'.repeat(r.rating)}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-left:6px">${r.date}</span>
+            </div>
+            <div class="rcard-acts">
+              <button class="btn btn-sm btn-edit" onclick="doEEdit(${r.id})" title="Edit">✏️ Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="doEDel(${r.id})" title="Delete">🗑️</button>
+            </div>
+          </div>
+          <p class="rcard-txt">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---- TAB SWITCH ----
+    document.getElementById('tabs').addEventListener('click', e => {
+      const t = e.target.closest('.tab');
+      if (!t) return;
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      curRating = parseInt(t.dataset.r);
+      render();
+    });
+
+    // ---- ADD ----
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      editIdx = -1;
+      document.getElementById('mTitle').textContent = 'Add New Review';
+      document.getElementById('inRating').value = curRating;
+      document.getElementById('inEmoji').value = '🌟';
+      document.getElementById('inText').value = '';
+      document.getElementById('reviewModal').classList.add('show');
+    });
+
+    // ---- EDIT ----
+    window.doEdit = function(idx) {
+      const data = getData();
+      const r = (data[curRating] || [])[idx];
+      if (!r) return;
+      editIdx = idx;
+      document.getElementById('mTitle').textContent = 'Edit Review';
+      document.getElementById('inRating').value = curRating;
+      document.getElementById('inEmoji').value = r.emoji;
+      document.getElementById('inText').value = r.text;
+      document.getElementById('reviewModal').classList.add('show');
+    };
+
+    // ---- DELETE ----
+    window.doDel = function(idx) {
+      const data = getData();
+      const r = (data[curRating] || [])[idx];
+      if (!r) return;
+      delIdx = idx;
+      document.getElementById('delPreview').textContent = '"' + r.text.substring(0, 100) + '..."';
+      document.getElementById('delModal').classList.add('show');
+    };
+
+    document.getElementById('delConfirm').addEventListener('click', () => {
+      if (delIdx < 0) return;
+      const data = getData();
+      const arr = data[curRating] || [];
+      arr.splice(delIdx, 1);
+      data[curRating] = arr;
+      saveData(data);
+      delIdx = -1;
+      document.getElementById('delModal').classList.remove('show');
+      render();
+      toast('Review deleted!', 'ok');
+    });
+
+    // ---- SAVE ----
+    document.getElementById('mSave').addEventListener('click', () => {
+      const rating = parseInt(document.getElementById('inRating').value);
+      const emoji = document.getElementById('inEmoji').value.trim() || '🌟';
+      const text = document.getElementById('inText').value.trim();
+      if (!text) { toast('Please write the review text!', 'err'); return; }
+
+      const data = getData();
+      if (!data[rating]) data[rating] = [];
+
+      if (editIdx >= 0) {
+        // Editing
+        const srcRating = curRating;
+        if (srcRating !== rating) {
+          // Rating changed — move to new rating
+          const arr = data[srcRating] || [];
+          arr.splice(editIdx, 1);
+          data[srcRating] = arr;
+          data[rating].unshift({ emoji, text });
+        } else {
+          data[rating][editIdx] = { emoji, text };
+        }
+        toast('Review updated!', 'ok');
+      } else {
+        // Adding new
+        data[rating].unshift({ emoji, text });
+        toast('Review added!', 'ok');
+      }
+
+      saveData(data);
+      editIdx = -1;
+      curRating = rating;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', parseInt(t.dataset.r) === rating));
+      render();
+      document.getElementById('reviewModal').classList.remove('show');
+    });
+
+    // ---- EXISTING REVIEWS LOGIC ----
+    window.doEEdit = function(id) {
+      const data = getEData();
+      const r = data.find(x => x.id === id);
+      if (!r) return;
+      eEditId = id;
+      document.getElementById('emTitle').textContent = 'Edit Existing Review';
+      document.getElementById('einName').value = r.name;
+      document.getElementById('einRating').value = r.rating;
+      document.getElementById('einText').value = r.text;
+      document.getElementById('einDate').value = r.date;
+      document.getElementById('eReviewModal').classList.add('show');
+    };
+
+    window.doEDel = function(id) {
+      const data = getEData();
+      const r = data.find(x => x.id === id);
+      if (!r) return;
+      eDelId = id;
+      document.getElementById('edelPreview').textContent = '"' + r.text.substring(0, 100) + '..."';
+      document.getElementById('edelModal').classList.add('show');
+    };
+
+    document.getElementById('btnEAdd').addEventListener('click', () => {
+      eEditId = null;
+      document.getElementById('emTitle').textContent = 'Add Existing Review';
+      document.getElementById('einName').value = '';
+      document.getElementById('einRating').value = '5';
+      document.getElementById('einText').value = '';
+      document.getElementById('einDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('eReviewModal').classList.add('show');
+    });
+
+    document.getElementById('edelConfirm').addEventListener('click', () => {
+      if (!eDelId) return;
+      let data = getEData();
+      data = data.filter(x => x.id !== eDelId);
+      saveEData(data);
+      eDelId = null;
+      document.getElementById('edelModal').classList.remove('show');
+      renderExisting();
+      toast('Review deleted!', 'ok');
+    });
+
+    document.getElementById('emSave').addEventListener('click', () => {
+      const name = document.getElementById('einName').value.trim();
+      const rating = parseInt(document.getElementById('einRating').value);
+      const text = document.getElementById('einText').value.trim();
+      const date = document.getElementById('einDate').value;
+      
+      if (!name) { toast('Please enter a customer name!', 'err'); return; }
+      if (!text) { toast('Please write the review text!', 'err'); return; }
+      if (!date) { toast('Please select a date!', 'err'); return; }
+
+      let data = getEData();
+
+      if (eEditId) {
+        const idx = data.findIndex(x => x.id === eEditId);
+        if (idx !== -1) {
+          data[idx] = { id: eEditId, name, rating, text, date };
+        }
+        toast('Review updated!', 'ok');
+      } else {
+        data.unshift({ id: Date.now(), name, rating, text, date });
+        toast('Review added!', 'ok');
+      }
+
+      saveEData(data);
+      eEditId = null;
+      renderExisting();
+      document.getElementById('eReviewModal').classList.remove('show');
+    });
+
+    // ---- MODAL CLOSE ----
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    document.getElementById('mClose').addEventListener('click', () => closeModal('reviewModal'));
+    document.getElementById('mCancel').addEventListener('click', () => closeModal('reviewModal'));
+    document.getElementById('delClose').addEventListener('click', () => closeModal('delModal'));
+    document.getElementById('delCancel').addEventListener('click', () => closeModal('delModal'));
+    document.getElementById('emClose').addEventListener('click', () => closeModal('eReviewModal'));
+    document.getElementById('emCancel').addEventListener('click', () => closeModal('eReviewModal'));
+    document.getElementById('edelClose').addEventListener('click', () => closeModal('edelModal'));
+    document.getElementById('edelCancel').addEventListener('click', () => closeModal('edelModal'));
+    document.getElementById('reviewModal').addEventListener('click', e => { if (e.target.id === 'reviewModal') closeModal('reviewModal'); });
+    document.getElementById('delModal').addEventListener('click', e => { if (e.target.id === 'delModal') closeModal('delModal'); });
+    document.getElementById('eReviewModal').addEventListener('click', e => { if (e.target.id === 'eReviewModal') closeModal('eReviewModal'); });
+    document.getElementById('edelModal').addEventListener('click', e => { if (e.target.id === 'edelModal') closeModal('edelModal'); });
+
+
+
+    // ---- TOAST ----
+    function toast(msg, type) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.className = 'toast toast-' + type;
+      void t.offsetHeight;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    
+    function populateBiz(client) {
+      const bizAv = document.querySelector('.biz-av');
+      const bizH2 = document.querySelector('.biz-info h2');
+      const bizP = document.querySelector('.biz-info p');
+      const bizA = document.querySelector('.biz-info a');
+      if(bizAv) bizAv.textContent = client.name.charAt(0).toUpperCase();
+      if(bizH2) bizH2.textContent = client.name;
+      if(bizP) bizP.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + client.location;
+      if(bizA) bizA.href = 'kareem/' + client.slug + '/';
+    }
+    // ---- INIT ----
+    initCMS();
+  </script>
+</body>
+</html>
